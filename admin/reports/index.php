@@ -32,109 +32,37 @@ include dirname(__DIR__, 2) . '/includes/header.php';
 ?>
 
 <?php if ($type === ''): ?>
-<div class="reports-grand">
-    <!-- Stretchable frame only (lines + fill). Ornaments stay fixed-size so they never squash. -->
-    <svg class="reports-grand-bg" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M 8 42
-                 C 160 18 280 58 420 32
-                 C 560 6 700 52 840 28
-                 C 910 16 960 38 992 34
-                 L 992 566
-                 C 840 548 700 592 500 572
-                 C 300 552 160 588 8 558 Z"
-              fill="#f6f2e8" />
-        <path d="M 8 42
-                 C 160 18 280 58 420 32
-                 C 560 6 700 52 840 28
-                 C 910 16 960 38 992 34"
-              fill="none" stroke="#c9a227" stroke-width="1.75" opacity="0.8" />
-        <path d="M 8 558
-                 C 160 588 300 552 500 572
-                 C 700 592 840 548 992 566"
-              fill="none" stroke="#c9a227" stroke-width="1.75" opacity="0.8" />
-        <path d="M 28 6
-                 C 10 140 48 280 22 420
-                 C 8 500 36 545 18 598"
-              fill="none" stroke="#4a7c3f" stroke-width="1.55" opacity="0.7" />
-        <path d="M 972 6
-                 C 990 140 952 280 978 420
-                 C 992 500 964 545 982 598"
-              fill="none" stroke="#4a7c3f" stroke-width="1.55" opacity="0.7" />
-    </svg>
-
-    <!-- Fixed-size botanical corners (mirrored) -->
-    <span class="reports-grand-corner reports-grand-corner-tl" aria-hidden="true">
-        <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="30" cy="34" rx="13" ry="26" fill="#9bb098" opacity="0.42" transform="rotate(-38 30 34)"/>
-            <ellipse cx="46" cy="26" rx="9" ry="20" fill="#9bb098" opacity="0.32" transform="rotate(-18 46 26)"/>
-            <path d="M10 10 C14 38 34 52 58 62" stroke="#c9a227" stroke-width="1.3" opacity="0.7"/>
-            <path d="M16 6 C12 34 28 54 48 64" stroke="#4a7c3f" stroke-width="1.1" opacity="0.55"/>
-            <circle cx="14" cy="14" r="2.8" fill="#c9a227"/>
-            <circle cx="8" cy="28" r="2.1" fill="#c9a227"/>
-            <path d="M22 20 Q 28 32 36 20 Q 28 12 22 20 Z" fill="#2d5016" opacity="0.8"/>
-        </svg>
-    </span>
-    <span class="reports-grand-corner reports-grand-corner-tr" aria-hidden="true">
-        <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="30" cy="34" rx="13" ry="26" fill="#9bb098" opacity="0.42" transform="rotate(-38 30 34)"/>
-            <ellipse cx="46" cy="26" rx="9" ry="20" fill="#9bb098" opacity="0.32" transform="rotate(-18 46 26)"/>
-            <path d="M10 10 C14 38 34 52 58 62" stroke="#c9a227" stroke-width="1.3" opacity="0.7"/>
-            <path d="M16 6 C12 34 28 54 48 64" stroke="#4a7c3f" stroke-width="1.1" opacity="0.55"/>
-            <circle cx="14" cy="14" r="2.8" fill="#c9a227"/>
-            <circle cx="8" cy="28" r="2.1" fill="#c9a227"/>
-            <path d="M22 20 Q 28 32 36 20 Q 28 12 22 20 Z" fill="#2d5016" opacity="0.8"/>
-        </svg>
-    </span>
-    <span class="reports-grand-corner reports-grand-corner-bl" aria-hidden="true">
-        <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="30" cy="34" rx="13" ry="26" fill="#9bb098" opacity="0.42" transform="rotate(-38 30 34)"/>
-            <ellipse cx="46" cy="26" rx="9" ry="20" fill="#9bb098" opacity="0.32" transform="rotate(-18 46 26)"/>
-            <path d="M10 10 C14 38 34 52 58 62" stroke="#c9a227" stroke-width="1.3" opacity="0.7"/>
-            <path d="M16 6 C12 34 28 54 48 64" stroke="#4a7c3f" stroke-width="1.1" opacity="0.55"/>
-            <circle cx="14" cy="14" r="2.8" fill="#c9a227"/>
-            <circle cx="8" cy="28" r="2.1" fill="#c9a227"/>
-            <path d="M22 20 Q 28 32 36 20 Q 28 12 22 20 Z" fill="#2d5016" opacity="0.8"/>
-        </svg>
-    </span>
-    <span class="reports-grand-corner reports-grand-corner-br" aria-hidden="true">
-        <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="30" cy="34" rx="13" ry="26" fill="#9bb098" opacity="0.42" transform="rotate(-38 30 34)"/>
-            <ellipse cx="46" cy="26" rx="9" ry="20" fill="#9bb098" opacity="0.32" transform="rotate(-18 46 26)"/>
-            <path d="M10 10 C14 38 34 52 58 62" stroke="#c9a227" stroke-width="1.3" opacity="0.7"/>
-            <path d="M16 6 C12 34 28 54 48 64" stroke="#4a7c3f" stroke-width="1.1" opacity="0.55"/>
-            <circle cx="14" cy="14" r="2.8" fill="#c9a227"/>
-            <circle cx="8" cy="28" r="2.1" fill="#c9a227"/>
-            <path d="M22 20 Q 28 32 36 20 Q 28 12 22 20 Z" fill="#2d5016" opacity="0.8"/>
-        </svg>
-    </span>
-
-    <!-- Tiny center border accents (fixed size — never stretched) -->
-    <span class="reports-grand-accent reports-grand-accent-top" aria-hidden="true">
-        <svg viewBox="0 0 28 20" fill="none"><path d="M6 12 Q 14 2 22 12 Q 14 18 6 12 Z" fill="#c9a227" opacity="0.8"/></svg>
-    </span>
-    <span class="reports-grand-accent reports-grand-accent-bottom" aria-hidden="true">
-        <svg viewBox="0 0 20 16" fill="none"><ellipse cx="10" cy="8" rx="4" ry="6" fill="#c9a227" opacity="0.75"/></svg>
-    </span>
-    <span class="reports-grand-accent reports-grand-accent-br" aria-hidden="true">
-        <svg viewBox="0 0 28 36" fill="none">
-            <path d="M8 8 Q 14 28 20 8 Q 14 0 8 8 Z" fill="#2d5016" opacity="0.85"/>
-            <path d="M14 4 L 14 26" stroke="#f6f2e8" stroke-width="0.9" opacity="0.55"/>
-        </svg>
-    </span>
-
-    <div class="reports-grand-inner reports-grid">
-        <?php foreach ($types as $key => $meta): ?>
-            <a href="<?= e(APP_URL) ?>/admin/reports/index.php?type=<?= e($key) ?>" class="report-tile">
-                <div class="report-tile-icon" aria-hidden="true">
-                    <i class="fas <?= e($meta['icon']) ?>"></i>
-                </div>
-                <div class="report-tile-body">
-                    <h3 class="report-tile-title"><?= e($meta['label']) ?></h3>
-                    <p class="report-tile-desc"><?= e($meta['desc']) ?></p>
-                </div>
-            </a>
-        <?php endforeach; ?>
-    </div>
+<?php
+$reportIconTones = ['green', 'amber', 'gold', 'red', 'wisteria', 'green', 'amber', 'gold'];
+$reportOrnaments = [
+    '<path d="M18 32c0-8 5-12 12-15-3 8-3 12-3 15H18z" fill="#2d5016"/><path d="M18 32c0-8-5-12-12-15 3 8 3 12 3 15h9z" fill="#c9a227"/>',
+    '<path d="M6 28c8-4 14-10 18-18-2 10-6 16-18 18z" fill="#c9a227"/>',
+    '<circle cx="18" cy="14" r="5" fill="#c9a227"/><path d="M18 19v10" stroke="#2d5016" stroke-width="1.5"/>',
+    '<path d="M10 26c6-8 10-14 16-20-4 10-8 16-16 20z" fill="#a67a7a"/>',
+    '<path d="M18 32c0-8 5-12 12-15-3 8-3 12-3 15H18z" fill="#6E5294"/><circle cx="18" cy="12" r="3" fill="#c9a227"/>',
+    '<path d="M8 28c10-6 16-14 20-22-4 12-8 18-20 22z" fill="#2d5016" opacity="0.7"/>',
+    '<path d="M18 30c0-10-6-14-12-18 4 10 4 14 4 18h8z" fill="#c9a227"/>',
+    '<path d="M10 26c6-8 10-14 16-20-4 10-8 16-16 20z" fill="#2d5016" opacity="0.55"/>',
+];
+$ri = 0;
+?>
+<div class="kpi-grid reports-hub">
+    <?php foreach ($types as $key => $meta):
+        $tone = $reportIconTones[$ri % count($reportIconTones)];
+        $orn = $reportOrnaments[$ri % count($reportOrnaments)];
+        $short = preg_replace('/\s+Report$/i', '', $meta['label']);
+        $ri++;
+    ?>
+        <a href="<?= e(APP_URL) ?>/admin/reports/index.php?type=<?= e($key) ?>" class="kpi-card">
+            <div class="kpi-icon <?= e($tone) ?>" aria-hidden="true">
+                <i class="fas <?= e($meta['icon']) ?>"></i>
+            </div>
+            <div class="kpi-label"><?= e($short) ?></div>
+            <div class="kpi-value">View</div>
+            <div class="kpi-meta"><?= e($meta['desc']) ?></div>
+            <svg class="kpi-ornament" viewBox="0 0 36 36" fill="none" aria-hidden="true"><?= $orn ?></svg>
+        </a>
+    <?php endforeach; ?>
 </div>
 <?php else: ?>
 

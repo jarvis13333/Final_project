@@ -103,8 +103,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
                     <div class="invalid-feedback">Password is required.</div>
                 </div>
-                <button type="submit" class="btn btn-primary w-100 py-2">
-                    <i class="fas fa-sign-in-alt me-1" aria-hidden="true"></i> Sign In
+                <button type="submit" class="btn btn-primary w-100">
+                    <span class="btn-label">
+                        Sign In
+                        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                    </span>
                 </button>
             </form>
 

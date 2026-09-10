@@ -187,15 +187,12 @@ document.addEventListener('DOMContentLoaded', function () {
         /* Cards / tables / KPI: corners + edges on OUTER shell (never clipped by card transform) */
         document.querySelectorAll('.card-panel').forEach(function (node) {
             if (node.closest('.hero-banner')) return;
-            if (node.closest('.reports-grand')) return; /* one grand frame wraps all report tiles */
             decorateShell(ensureShell(node), { edges: true, accents: true, corners: ['tl', 'tr', 'bl', 'br'] });
         });
         document.querySelectorAll('.table-panel').forEach(function (node) {
-            if (node.closest('.reports-grand')) return;
             decorateShell(ensureShell(node), { edges: true, accents: true, corners: ['tl', 'tr', 'bl', 'br'] });
         });
         document.querySelectorAll('.kpi-card').forEach(function (node) {
-            if (node.closest('.reports-grand')) return;
             decorateShell(ensureShell(node), { edges: true, accents: false, corners: ['tl', 'tr', 'bl', 'br'] });
         });
 
