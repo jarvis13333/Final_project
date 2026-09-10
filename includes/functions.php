@@ -122,7 +122,7 @@ function calculateFreshness(string $receivedDate, string $expiryDate, ?string $t
     if ($remaining < 0) {
         $status = 'expired';
         $label  = 'Expired';
-        $color  = 'danger';
+        $color  = 'info'; /* wisteria badge — visual only */
     } elseif ($remaining <= $thresholds['critical']) {
         $status = 'critical';
         $label  = 'Critical';
@@ -153,7 +153,7 @@ function freshnessBadge(array $freshness): string
         'fresh'    => 'fa-leaf',
         'expiring' => 'fa-clock',
         'critical' => 'fa-exclamation-triangle',
-        'expired'  => 'fa-times-circle',
+        'expired'  => 'fa-calendar-xmark',
     ];
     $icon = $icons[$freshness['status']] ?? 'fa-circle';
     return '<span class="badge badge-' . e($freshness['color']) . '"><i class="fas ' . $icon . ' me-1"></i>' . e($freshness['label']) . '</span>';
@@ -162,12 +162,12 @@ function freshnessBadge(array $freshness): string
 function stockStatusBadge(int $available, int $minimum): string
 {
     if ($available <= 0) {
-        return '<span class="badge badge-danger"><i class="fas fa-circle me-1" style="font-size:6px"></i>Critical</span>';
+        return '<span class="badge badge-danger"><i class="fas fa-exclamation-triangle me-1"></i>Critical</span>';
     }
     if ($available < $minimum) {
-        return '<span class="badge badge-warning"><i class="fas fa-circle me-1" style="font-size:6px"></i>Low</span>';
+        return '<span class="badge badge-warning"><i class="fas fa-clock me-1"></i>Low</span>';
     }
-    return '<span class="badge badge-success"><i class="fas fa-circle me-1" style="font-size:6px"></i>Healthy</span>';
+    return '<span class="badge badge-success"><i class="fas fa-leaf me-1"></i>Healthy</span>';
 }
 
 /* ───────────── Inventory helpers ───────────── */

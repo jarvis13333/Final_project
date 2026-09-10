@@ -5,7 +5,7 @@
 require_once dirname(__DIR__) . '/includes/auth.php';
 requireRole(['staff', 'admin']);
 
-$pageTitle = 'Dashboard';
+$pageTitle = 'Flower Stock Overview';
 $pageSubtitle = 'Your daily stock and freshness overview.';
 $pdo = getDB();
 refreshBatchStatuses();
@@ -57,30 +57,42 @@ $recent = $pdo->query(
 include dirname(__DIR__) . '/includes/header.php';
 ?>
 
+<div class="botanical-rule" aria-hidden="true">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 28c0-8 4-12 10-15-3 8-3 12-3 15H16z" fill="#2d5016" opacity="0.7"/>
+        <path d="M16 28c0-8-4-12-10-15 3 8 3 12 3 15h7z" fill="#c9a227" opacity="0.65"/>
+        <circle cx="16" cy="12" r="3" fill="#8b6db5" opacity="0.5"/>
+    </svg>
+</div>
+
 <div class="kpi-grid">
     <div class="kpi-card">
-        <div class="kpi-icon green"><i class="fas fa-boxes-stacked"></i></div>
+        <div class="kpi-icon green"><i class="fas fa-boxes-stacked" aria-hidden="true"></i></div>
         <div class="kpi-label">Current Stock</div>
         <div class="kpi-value"><?= formatNumber($totalStock) ?></div>
         <div class="kpi-meta">stems available</div>
+        <svg class="kpi-ornament" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 32c0-8 5-12 12-15-3 8-3 12-3 15H18z" fill="#2d5016"/></svg>
     </div>
     <div class="kpi-card">
-        <div class="kpi-icon amber"><i class="fas fa-exclamation-triangle"></i></div>
+        <div class="kpi-icon amber"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i></div>
         <div class="kpi-label">Low Stock</div>
         <div class="kpi-value"><?= formatNumber($lowStock) ?></div>
         <div class="kpi-meta">items below minimum</div>
+        <svg class="kpi-ornament" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M6 28c8-4 14-10 18-18-2 10-6 16-18 18z" fill="#c9a227"/></svg>
     </div>
     <div class="kpi-card">
-        <div class="kpi-icon gold"><i class="fas fa-clock"></i></div>
+        <div class="kpi-icon gold"><i class="fas fa-clock" aria-hidden="true"></i></div>
         <div class="kpi-label">Expiring Soon</div>
         <div class="kpi-value"><?= formatNumber($expiringSoon) ?></div>
         <div class="kpi-meta">within 3 days</div>
+        <svg class="kpi-ornament" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="14" r="5" fill="#c9a227"/></svg>
     </div>
     <div class="kpi-card">
-        <div class="kpi-icon red"><i class="fas fa-arrow-up"></i></div>
+        <div class="kpi-icon red"><i class="fas fa-arrow-up" aria-hidden="true"></i></div>
         <div class="kpi-label">Stock Out Today</div>
         <div class="kpi-value"><?= formatNumber($todayOut) ?></div>
         <div class="kpi-meta">stems issued today</div>
+        <svg class="kpi-ornament" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M10 26c6-8 10-14 16-20-4 10-8 16-16 20z" fill="#a67a7a"/></svg>
     </div>
 </div>
 

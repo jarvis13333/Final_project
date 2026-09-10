@@ -468,15 +468,15 @@ new Chart(document.getElementById('stockMovementChart'), {
     data: {
         labels: <?= json_encode($moveLabels) ?>,
         datasets: [
-            { label: 'Stock In', data: <?= json_encode($moveIn) ?>, borderColor: '#2F4F3E', backgroundColor: 'rgba(47,79,62,0.08)', fill: true, tension: 0.3 },
-            { label: 'Stock Out', data: <?= json_encode($moveOut) ?>, borderColor: '#4A6B8A', backgroundColor: 'transparent', tension: 0.3 },
-            { label: 'Wastage', data: <?= json_encode($moveWaste) ?>, borderColor: '#B54A3C', backgroundColor: 'transparent', tension: 0.3 }
+            { label: 'Stock In', data: <?= json_encode($moveIn) ?>, borderColor: '#1A330E', backgroundColor: 'rgba(26,51,14,0.12)', fill: true, tension: 0.35 },
+            { label: 'Stock Out', data: <?= json_encode($moveOut) ?>, borderColor: '#B38E2A', backgroundColor: 'transparent', tension: 0.35 },
+            { label: 'Wastage', data: <?= json_encode($moveWaste) ?>, borderColor: '#7A1C1C', backgroundColor: 'transparent', tension: 0.35 }
         ]
     },
     options: {
         responsive: true, maintainAspectRatio: false,
         plugins: { legend: { position: 'bottom' } },
-        scales: { y: { beginAtZero: true, grid: { color: '#E4E6E1' } }, x: { grid: { display: false } } }
+        scales: { y: { beginAtZero: true, grid: { color: 'rgba(179,142,42,0.28)' } }, x: { grid: { display: false } } }
     }
 });
 
@@ -487,14 +487,14 @@ new Chart(document.getElementById('wastageBarChart'), {
         datasets: [{
             label: 'Wastage qty',
             data: <?= json_encode($wasteQty) ?>,
-            backgroundColor: '#B54A3C',
-            borderRadius: 4
+            backgroundColor: '#7A1C1C',
+            borderRadius: 10
         }]
     },
     options: {
         responsive: true, maintainAspectRatio: false,
         plugins: { legend: { display: false } },
-        scales: { y: { beginAtZero: true, grid: { color: '#E4E6E1' } }, x: { grid: { display: false } } }
+        scales: { y: { beginAtZero: true, grid: { color: 'rgba(179,142,42,0.28)' } }, x: { grid: { display: false } } }
     }
 });
 </script>

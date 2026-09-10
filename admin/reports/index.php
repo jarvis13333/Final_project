@@ -32,20 +32,109 @@ include dirname(__DIR__, 2) . '/includes/header.php';
 ?>
 
 <?php if ($type === ''): ?>
-<div class="kpi-grid section-gap" style="grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));">
-    <?php foreach ($types as $key => $meta): ?>
-        <a href="<?= e(APP_URL) ?>/admin/reports/index.php?type=<?= e($key) ?>" class="card-panel" style="text-decoration:none;color:inherit;display:block;">
-            <div class="d-flex align-items-start gap-3">
-                <div class="kpi-icon green" style="width:44px;height:44px;flex-shrink:0;">
+<div class="reports-grand">
+    <!-- Stretchable frame only (lines + fill). Ornaments stay fixed-size so they never squash. -->
+    <svg class="reports-grand-bg" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M 8 42
+                 C 160 18 280 58 420 32
+                 C 560 6 700 52 840 28
+                 C 910 16 960 38 992 34
+                 L 992 566
+                 C 840 548 700 592 500 572
+                 C 300 552 160 588 8 558 Z"
+              fill="#f6f2e8" />
+        <path d="M 8 42
+                 C 160 18 280 58 420 32
+                 C 560 6 700 52 840 28
+                 C 910 16 960 38 992 34"
+              fill="none" stroke="#c9a227" stroke-width="1.75" opacity="0.8" />
+        <path d="M 8 558
+                 C 160 588 300 552 500 572
+                 C 700 592 840 548 992 566"
+              fill="none" stroke="#c9a227" stroke-width="1.75" opacity="0.8" />
+        <path d="M 28 6
+                 C 10 140 48 280 22 420
+                 C 8 500 36 545 18 598"
+              fill="none" stroke="#4a7c3f" stroke-width="1.55" opacity="0.7" />
+        <path d="M 972 6
+                 C 990 140 952 280 978 420
+                 C 992 500 964 545 982 598"
+              fill="none" stroke="#4a7c3f" stroke-width="1.55" opacity="0.7" />
+    </svg>
+
+    <!-- Fixed-size botanical corners (mirrored) -->
+    <span class="reports-grand-corner reports-grand-corner-tl" aria-hidden="true">
+        <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="30" cy="34" rx="13" ry="26" fill="#9bb098" opacity="0.42" transform="rotate(-38 30 34)"/>
+            <ellipse cx="46" cy="26" rx="9" ry="20" fill="#9bb098" opacity="0.32" transform="rotate(-18 46 26)"/>
+            <path d="M10 10 C14 38 34 52 58 62" stroke="#c9a227" stroke-width="1.3" opacity="0.7"/>
+            <path d="M16 6 C12 34 28 54 48 64" stroke="#4a7c3f" stroke-width="1.1" opacity="0.55"/>
+            <circle cx="14" cy="14" r="2.8" fill="#c9a227"/>
+            <circle cx="8" cy="28" r="2.1" fill="#c9a227"/>
+            <path d="M22 20 Q 28 32 36 20 Q 28 12 22 20 Z" fill="#2d5016" opacity="0.8"/>
+        </svg>
+    </span>
+    <span class="reports-grand-corner reports-grand-corner-tr" aria-hidden="true">
+        <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="30" cy="34" rx="13" ry="26" fill="#9bb098" opacity="0.42" transform="rotate(-38 30 34)"/>
+            <ellipse cx="46" cy="26" rx="9" ry="20" fill="#9bb098" opacity="0.32" transform="rotate(-18 46 26)"/>
+            <path d="M10 10 C14 38 34 52 58 62" stroke="#c9a227" stroke-width="1.3" opacity="0.7"/>
+            <path d="M16 6 C12 34 28 54 48 64" stroke="#4a7c3f" stroke-width="1.1" opacity="0.55"/>
+            <circle cx="14" cy="14" r="2.8" fill="#c9a227"/>
+            <circle cx="8" cy="28" r="2.1" fill="#c9a227"/>
+            <path d="M22 20 Q 28 32 36 20 Q 28 12 22 20 Z" fill="#2d5016" opacity="0.8"/>
+        </svg>
+    </span>
+    <span class="reports-grand-corner reports-grand-corner-bl" aria-hidden="true">
+        <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="30" cy="34" rx="13" ry="26" fill="#9bb098" opacity="0.42" transform="rotate(-38 30 34)"/>
+            <ellipse cx="46" cy="26" rx="9" ry="20" fill="#9bb098" opacity="0.32" transform="rotate(-18 46 26)"/>
+            <path d="M10 10 C14 38 34 52 58 62" stroke="#c9a227" stroke-width="1.3" opacity="0.7"/>
+            <path d="M16 6 C12 34 28 54 48 64" stroke="#4a7c3f" stroke-width="1.1" opacity="0.55"/>
+            <circle cx="14" cy="14" r="2.8" fill="#c9a227"/>
+            <circle cx="8" cy="28" r="2.1" fill="#c9a227"/>
+            <path d="M22 20 Q 28 32 36 20 Q 28 12 22 20 Z" fill="#2d5016" opacity="0.8"/>
+        </svg>
+    </span>
+    <span class="reports-grand-corner reports-grand-corner-br" aria-hidden="true">
+        <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="30" cy="34" rx="13" ry="26" fill="#9bb098" opacity="0.42" transform="rotate(-38 30 34)"/>
+            <ellipse cx="46" cy="26" rx="9" ry="20" fill="#9bb098" opacity="0.32" transform="rotate(-18 46 26)"/>
+            <path d="M10 10 C14 38 34 52 58 62" stroke="#c9a227" stroke-width="1.3" opacity="0.7"/>
+            <path d="M16 6 C12 34 28 54 48 64" stroke="#4a7c3f" stroke-width="1.1" opacity="0.55"/>
+            <circle cx="14" cy="14" r="2.8" fill="#c9a227"/>
+            <circle cx="8" cy="28" r="2.1" fill="#c9a227"/>
+            <path d="M22 20 Q 28 32 36 20 Q 28 12 22 20 Z" fill="#2d5016" opacity="0.8"/>
+        </svg>
+    </span>
+
+    <!-- Tiny center border accents (fixed size — never stretched) -->
+    <span class="reports-grand-accent reports-grand-accent-top" aria-hidden="true">
+        <svg viewBox="0 0 28 20" fill="none"><path d="M6 12 Q 14 2 22 12 Q 14 18 6 12 Z" fill="#c9a227" opacity="0.8"/></svg>
+    </span>
+    <span class="reports-grand-accent reports-grand-accent-bottom" aria-hidden="true">
+        <svg viewBox="0 0 20 16" fill="none"><ellipse cx="10" cy="8" rx="4" ry="6" fill="#c9a227" opacity="0.75"/></svg>
+    </span>
+    <span class="reports-grand-accent reports-grand-accent-br" aria-hidden="true">
+        <svg viewBox="0 0 28 36" fill="none">
+            <path d="M8 8 Q 14 28 20 8 Q 14 0 8 8 Z" fill="#2d5016" opacity="0.85"/>
+            <path d="M14 4 L 14 26" stroke="#f6f2e8" stroke-width="0.9" opacity="0.55"/>
+        </svg>
+    </span>
+
+    <div class="reports-grand-inner reports-grid">
+        <?php foreach ($types as $key => $meta): ?>
+            <a href="<?= e(APP_URL) ?>/admin/reports/index.php?type=<?= e($key) ?>" class="report-tile">
+                <div class="report-tile-icon" aria-hidden="true">
                     <i class="fas <?= e($meta['icon']) ?>"></i>
                 </div>
-                <div>
-                    <h3 class="card-title mb-1"><?= e($meta['label']) ?></h3>
-                    <p class="card-subtitle mb-0"><?= e($meta['desc']) ?></p>
+                <div class="report-tile-body">
+                    <h3 class="report-tile-title"><?= e($meta['label']) ?></h3>
+                    <p class="report-tile-desc"><?= e($meta['desc']) ?></p>
                 </div>
-            </div>
-        </a>
-    <?php endforeach; ?>
+            </a>
+        <?php endforeach; ?>
+    </div>
 </div>
 <?php else: ?>
 

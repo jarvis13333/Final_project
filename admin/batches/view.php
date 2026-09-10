@@ -66,9 +66,9 @@ include dirname(__DIR__, 2) . '/includes/header.php';
 <div class="detail-grid">
     <div class="card-panel">
         <div class="d-flex gap-3 align-items-start mb-3">
-            <img src="<?= e(flowerImageUrl($batch['image'])) ?>" alt="" style="width:80px;height:80px;object-fit:cover;border-radius:12px;">
+            <img src="<?= e(flowerImageUrl($batch['image'])) ?>" alt="" style="width:80px;height:80px;object-fit:cover;border-radius:9999px;border:2px solid rgba(201,162,39,0.5);">
             <div>
-                <h3 class="card-title mb-1"><?= e($batch['batch_number']) ?></h3>
+                <h3 class="card-title mb-1"><span class="batch-number"><?= e($batch['batch_number']) ?></span></h3>
                 <p class="card-subtitle mb-2"><?= e($batch['flower_name']) ?></p>
                 <span class="badge badge-<?= $batch['status'] === 'active' ? 'success' : ($batch['status'] === 'expired' || $batch['status'] === 'critical' ? 'danger' : 'warning') ?>">
                     <?= e(ucfirst($batch['status'])) ?>

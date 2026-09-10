@@ -154,26 +154,27 @@ include dirname(__DIR__, 2) . '/includes/header.php';
 ?>
 
 <div class="kpi-grid">
-    <div class="kpi-card">
-        <div class="kpi-icon red"><i class="fas fa-coins"></i></div>
+    <div class="kpi-card" style="border-color: rgba(201,162,39,0.85); box-shadow: 0 8px 28px rgba(166,122,122,0.14);">
+        <div class="kpi-icon red"><i class="fas fa-coins" aria-hidden="true"></i></div>
         <div class="kpi-label">Wastage Cost</div>
         <div class="kpi-value"><?= formatMoney($monthCost) ?></div>
         <div class="kpi-meta">this month</div>
+        <svg class="kpi-ornament" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M10 26c6-8 10-14 16-20-4 10-8 16-16 20z" fill="#a67a7a"/><circle cx="22" cy="12" r="4" fill="#c9a227" opacity="0.7"/></svg>
     </div>
     <div class="kpi-card">
-        <div class="kpi-icon amber"><i class="fas fa-trash-alt"></i></div>
+        <div class="kpi-icon amber"><i class="fas fa-trash-alt" aria-hidden="true"></i></div>
         <div class="kpi-label">Wasted Qty</div>
         <div class="kpi-value"><?= formatNumber($monthQty) ?></div>
         <div class="kpi-meta">stems this month</div>
     </div>
     <div class="kpi-card">
-        <div class="kpi-icon gold"><i class="fas fa-percentage"></i></div>
+        <div class="kpi-icon gold"><i class="fas fa-percentage" aria-hidden="true"></i></div>
         <div class="kpi-label">Wastage Rate</div>
         <div class="kpi-value"><?= e((string) $wastageRate) ?>%</div>
         <div class="kpi-meta">waste / (in + out)</div>
     </div>
     <div class="kpi-card">
-        <div class="kpi-icon green"><i class="fas fa-spa"></i></div>
+        <div class="kpi-icon green"><i class="fas fa-spa" aria-hidden="true"></i></div>
         <div class="kpi-label">Highest Loss</div>
         <div class="kpi-value" style="font-size:1.15rem"><?= e($topWaste['flower_name'] ?? '—') ?></div>
         <div class="kpi-meta"><?= $topWaste ? formatMoney($topWaste['cost']) . ' · ' . formatNumber($topWaste['qty']) . ' stems' : 'No wastage this month' ?></div>
@@ -275,8 +276,9 @@ new Chart(document.getElementById('wasteReasonChart'), {
         labels: <?= json_encode($reasonLabels) ?>,
         datasets: [{
             data: <?= json_encode($reasonQty) ?>,
-            backgroundColor: ['#B54A3C', '#C4922A', '#4A6B8A', '#788078', '#3D7A5A', '#9A7B4F'],
-            borderWidth: 0
+            backgroundColor: ['#7A1C1C', '#B38E2A', '#1A330E', '#6E5294', '#3E5234', '#E5DBC3'],
+            borderWidth: 2,
+            borderColor: '#F9F6EE'
         }]
     },
     options: {
@@ -293,15 +295,15 @@ new Chart(document.getElementById('wasteCostChart'), {
         datasets: [{
             label: 'Cost (RM)',
             data: <?= json_encode($monthCosts) ?>,
-            backgroundColor: 'rgba(181,74,60,0.75)',
-            borderRadius: 6
+            backgroundColor: 'rgba(122,28,28,0.75)',
+            borderRadius: 10
         }]
     },
     options: {
         responsive: true, maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-            y: { beginAtZero: true, grid: { color: '#E4E6E1' } },
+            y: { beginAtZero: true, grid: { color: 'rgba(179,142,42,0.28)' } },
             x: { grid: { display: false } }
         }
     }

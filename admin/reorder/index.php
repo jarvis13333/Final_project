@@ -60,22 +60,22 @@ include dirname(__DIR__, 2) . '/includes/header.php';
 
 <div class="kpi-grid">
     <a href="?status=required" class="kpi-card text-decoration-none">
-        <div class="kpi-icon red"><i class="fas fa-shopping-cart"></i></div>
-        <div class="kpi-label">Reorder Required</div>
+        <div class="kpi-icon red"><i class="fas fa-exclamation-circle" aria-hidden="true"></i></div>
+        <div class="kpi-label">Urgent</div>
         <div class="kpi-value"><?= formatNumber($counts['required']) ?></div>
-        <div class="kpi-meta">action needed</div>
+        <div class="kpi-meta">reorder required</div>
     </a>
     <a href="?status=soon" class="kpi-card text-decoration-none">
-        <div class="kpi-icon gold"><i class="fas fa-hourglass-half"></i></div>
-        <div class="kpi-label">Reorder Soon</div>
+        <div class="kpi-icon gold"><i class="fas fa-eye" aria-hidden="true"></i></div>
+        <div class="kpi-label">Monitor</div>
         <div class="kpi-value"><?= formatNumber($counts['soon']) ?></div>
         <div class="kpi-meta">approaching reorder point</div>
     </a>
     <a href="?status=ok" class="kpi-card text-decoration-none">
-        <div class="kpi-icon green"><i class="fas fa-check-circle"></i></div>
-        <div class="kpi-label">Stock OK</div>
+        <div class="kpi-icon green"><i class="fas fa-leaf" aria-hidden="true"></i></div>
+        <div class="kpi-label">Healthy</div>
         <div class="kpi-value"><?= formatNumber($counts['ok']) ?></div>
-        <div class="kpi-meta">healthy levels</div>
+        <div class="kpi-meta">stock within safe range</div>
     </a>
     <div class="kpi-card">
         <div class="kpi-icon amber"><i class="fas fa-spa"></i></div>
@@ -135,6 +135,16 @@ include dirname(__DIR__, 2) . '/includes/header.php';
                     'soon' => 'warning',
                     default => 'success',
                 };
+                $badgeIcon = match ($r['status']) {
+                    'required' => 'fa-exclamation-circle',
+                    'soon' => 'fa-eye',
+                    default => 'fa-leaf',
+                };
+                $displayLabel = match ($r['status']) {
+                    'required' => 'Urgent',
+                    'soon' => 'Monitor',
+                    default => 'Healthy',
+                };
             ?>
                 <tr>
                     <td>
@@ -149,7 +159,7 @@ include dirname(__DIR__, 2) . '/includes/header.php';
                     <td><?= e(number_format((float) $r['avg_daily_usage'], 2)) ?></td>
                     <td><?= (int) $r['lead_time_days'] ?> days</td>
                     <td><?= e($s['supplier_name'] ?? '—') ?></td>
-                    <td><span class="badge badge-<?= $badgeClass ?>"><?= e($r['label']) ?></span></td>
+                    <td><span class="badge badge-<?= $badgeClass ?>"><i class="fas <?= $badgeIcon ?> me-1" aria-hidden="true"></i><?= e($displayLabel) ?></span></td>
                     <td class="fw-semibold"><?= $r['recommended_qty'] > 0 ? formatNumber($r['recommended_qty']) : '—' ?></td>
                     <td>
                         <?php if (in_array($r['status'], ['required', 'soon'], true) && $r['recommended_qty'] > 0): ?>

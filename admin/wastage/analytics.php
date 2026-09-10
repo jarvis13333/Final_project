@@ -199,18 +199,18 @@ new Chart(document.getElementById('dailyWasteChart'), {
             {
                 label: 'Qty',
                 data: <?= json_encode($dayQty) ?>,
-                borderColor: '#B54A3C',
-                backgroundColor: 'rgba(181,74,60,0.08)',
+                borderColor: '#7A1C1C',
+                backgroundColor: 'rgba(122,28,28,0.12)',
                 fill: true,
-                tension: 0.3,
+                tension: 0.35,
                 yAxisID: 'y'
             },
             {
                 label: 'Cost (RM)',
                 data: <?= json_encode($dayCost) ?>,
-                borderColor: '#4A6B8A',
+                borderColor: '#1A330E',
                 backgroundColor: 'transparent',
-                tension: 0.3,
+                tension: 0.35,
                 yAxisID: 'y1'
             }
         ]
@@ -219,7 +219,7 @@ new Chart(document.getElementById('dailyWasteChart'), {
         responsive: true, maintainAspectRatio: false,
         plugins: { legend: { position: 'bottom' } },
         scales: {
-            y: { beginAtZero: true, position: 'left', grid: { color: '#E4E6E1' } },
+            y: { beginAtZero: true, position: 'left', grid: { color: 'rgba(179,142,42,0.28)' } },
             y1: { beginAtZero: true, position: 'right', grid: { display: false } },
             x: { grid: { display: false } }
         }
@@ -232,8 +232,9 @@ new Chart(document.getElementById('reasonCostChart'), {
         labels: <?= json_encode(array_column($byReason, 'reason')) ?>,
         datasets: [{
             data: <?= json_encode(array_map(fn($r) => round((float) $r['cost'], 2), $byReason)) ?>,
-            backgroundColor: ['#B54A3C', '#C4922A', '#4A6B8A', '#788078', '#3D7A5A', '#9A7B4F'],
-            borderWidth: 0
+            backgroundColor: ['#7A1C1C', '#B38E2A', '#1A330E', '#6E5294', '#3E5234', '#E5DBC3'],
+            borderWidth: 2,
+            borderColor: '#F9F6EE'
         }]
     },
     options: {

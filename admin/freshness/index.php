@@ -6,8 +6,9 @@ require_once dirname(__DIR__, 2) . '/includes/auth.php';
 requireRole(['admin', 'staff']);
 
 $base = roleBase();
-$pageTitle = 'Freshness';
+$pageTitle = 'Freshness Tracking';
 $pageSubtitle = 'Monitor batch freshness and act before flowers expire.';
+$bodyClass = 'page-freshness';
 $pdo = getDB();
 refreshBatchStatuses();
 
@@ -66,30 +67,42 @@ $baseUrl = $base . '/freshness/index.php' . ($queryParams ? '?' . http_build_que
 include dirname(__DIR__, 2) . '/includes/header.php';
 ?>
 
+<div class="botanical-rule" aria-hidden="true">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 28c0-8 4-12 10-15-3 8-3 12-3 15H16z" fill="#2d5016" opacity="0.7"/>
+        <path d="M16 28c0-8-4-12-10-15 3 8 3 12 3 15h7z" fill="#c9a227" opacity="0.65"/>
+        <circle cx="16" cy="12" r="3" fill="#8b6db5" opacity="0.5"/>
+    </svg>
+</div>
+
 <div class="kpi-grid">
     <a href="?status=fresh" class="kpi-card text-decoration-none">
-        <div class="kpi-icon green"><i class="fas fa-leaf"></i></div>
+        <div class="kpi-icon green"><i class="fas fa-leaf" aria-hidden="true"></i></div>
         <div class="kpi-label">Fresh</div>
         <div class="kpi-value"><?= formatNumber($kpi['fresh']) ?></div>
         <div class="kpi-meta">batches with stock</div>
+        <svg class="kpi-ornament" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 32c0-8 5-12 12-15-3 8-3 12-3 15H18z" fill="#2d5016"/></svg>
     </a>
     <a href="?status=expiring" class="kpi-card text-decoration-none">
-        <div class="kpi-icon gold"><i class="fas fa-clock"></i></div>
+        <div class="kpi-icon gold"><i class="fas fa-clock" aria-hidden="true"></i></div>
         <div class="kpi-label">Expiring Soon</div>
         <div class="kpi-value"><?= formatNumber($kpi['expiring']) ?></div>
         <div class="kpi-meta">act soon</div>
+        <svg class="kpi-ornament" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="14" r="5" fill="#c9a227"/></svg>
     </a>
     <a href="?status=critical" class="kpi-card text-decoration-none">
-        <div class="kpi-icon amber"><i class="fas fa-exclamation-triangle"></i></div>
+        <div class="kpi-icon amber"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i></div>
         <div class="kpi-label">Critical</div>
         <div class="kpi-value"><?= formatNumber($kpi['critical']) ?></div>
         <div class="kpi-meta">priority use</div>
+        <svg class="kpi-ornament" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M10 26c6-8 10-14 16-20-4 10-8 16-16 20z" fill="#a67a7a"/></svg>
     </a>
     <a href="?status=expired" class="kpi-card text-decoration-none">
-        <div class="kpi-icon red"><i class="fas fa-times-circle"></i></div>
+        <div class="kpi-icon wisteria"><i class="fas fa-times-circle" aria-hidden="true"></i></div>
         <div class="kpi-label">Expired</div>
         <div class="kpi-value"><?= formatNumber($kpi['expired']) ?></div>
         <div class="kpi-meta">record wastage</div>
+        <svg class="kpi-ornament" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="16" r="6" fill="#8b6db5" opacity="0.7"/></svg>
     </a>
 </div>
 
@@ -199,15 +212,29 @@ include dirname(__DIR__, 2) . '/includes/header.php';
                             <span class="name"><?= e($row['flower_name']) ?></span>
                         </div>
                     </td>
-                    <td><?= e($row['batch_number']) ?></td>
+                    <td><span class="batch-number"><?= e($row['batch_number']) ?></span></td>
                     <td><?= e($row['supplier_name']) ?></td>
                     <td><?= formatDate($row['received_date']) ?></td>
                     <td><?= formatDate($row['expiry_date']) ?></td>
                     <td class="fw-semibold"><?= (int) $row['quantity_remaining'] ?></td>
                     <td>
-                        <div class="freshness-bar mb-1"><div class="fill <?= e($fr['status']) ?>" style="width:<?= $fr['percentage'] ?>%"></div></div>
-                        <?= freshnessBadge($fr) ?>
-                        <small class="text-muted d-block"><?= $fr['percentage'] ?>%</small>
+                        <?php
+                        $ringColor = match ($fr['status']) {
+                            'fresh' => '#1A330E',
+                            'expiring' => '#B38E2A',
+                            'critical' => '#7A1C1C',
+                            default => '#6E5294',
+                        };
+                        ?>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="freshness-ring" style="--pct: <?= (float) $fr['percentage'] ?>; --ring-color: <?= e($ringColor) ?>;" aria-label="Freshness <?= e((string) $fr['percentage']) ?> percent">
+                                <span><?= e((string) $fr['percentage']) ?>%</span>
+                            </div>
+                            <div>
+                                <div class="freshness-bar mb-1"><div class="fill <?= e($fr['status']) ?>" style="width:<?= $fr['percentage'] ?>%"></div></div>
+                                <?= freshnessBadge($fr) ?>
+                            </div>
+                        </div>
                     </td>
                     <td><?= $fr['remaining_days'] ?>d</td>
                     <td>

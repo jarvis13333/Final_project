@@ -145,7 +145,7 @@ include dirname(__DIR__, 2) . '/includes/header.php';
                             <span class="name"><?= e($row['flower_name']) ?></span>
                         </div>
                     </td>
-                    <td><?= e($row['batch_number']) ?></td>
+                    <td><span class="batch-number"><?= e($row['batch_number']) ?></span></td>
                     <td><?= e($row['supplier_name']) ?></td>
                     <td><?= formatDate($row['received_date']) ?></td>
                     <td><?= formatDate($row['expiry_date']) ?></td>

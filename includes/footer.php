@@ -39,7 +39,8 @@ document.addEventListener('DOMContentLoaded', function () {
         icon: <?= json_encode($flash['type'] === 'success' ? 'success' : ($flash['type'] === 'warning' ? 'warning' : 'error')) ?>,
         title: <?= json_encode(ucfirst($flash['type'])) ?>,
         text: <?= json_encode($flash['message']) ?>,
-        confirmButtonColor: '#2F4F3E',
+        confirmButtonColor: '#1A330E',
+        cancelButtonColor: '#7A1C1C',
         timer: 3200,
         timerProgressBar: true
     });
@@ -48,3 +49,4 @@ document.addEventListener('DOMContentLoaded', function () {
 <?php endif; ?>
 </body>
 </html>
+
