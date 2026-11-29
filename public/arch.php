@@ -37,7 +37,15 @@ try {
 $localeShortLabels = ['en' => 'EN', 'ms' => 'MS', 'zh' => '中'];
 $localeShort = $localeShortLabels[currentLocale()] ?? strtoupper(currentLocale());
 $storefrontUrl = APP_URL . '/public/storefront.php';
+
+/* Drop-in media (optional). JPG is always the fallback when video/GLB are missing. */
+$archImagePath = __DIR__ . '/assets/images/arch-portal.jpg';
+$archVideoPath = __DIR__ . '/assets/media/arch-portal.mp4';
+$archGlbPath = __DIR__ . '/assets/media/arch-portal.glb';
 $archImageUrl = APP_URL . '/public/assets/images/arch-portal.jpg';
+$archVideoUrl = is_file($archVideoPath) ? (APP_URL . '/public/assets/media/arch-portal.mp4') : '';
+$archGlbUrl = is_file($archGlbPath) ? (APP_URL . '/public/assets/media/arch-portal.glb') : '';
+$archImageOk = is_file($archImagePath);
 ?>
 <!DOCTYPE html>
 <html lang="<?= e(currentLocale() === 'zh' ? 'zh-Hans' : currentLocale()) ?>">
@@ -52,12 +60,34 @@ $archImageUrl = APP_URL . '/public/assets/images/arch-portal.jpg';
 </head>
 <body class="arch-page"
       data-storefront-url="<?= e($storefrontUrl) ?>"
-      data-arch-cx="52%"
-      data-arch-cy="48%">
+      data-arch-cx="50%"
+      data-arch-cy="46%"
+      data-arch-video="<?= e($archVideoUrl) ?>"
+      data-arch-glb="<?= e($archGlbUrl) ?>">
 
 <div class="arch-stage" id="archStage">
-    <div class="arch-backdrop" id="archBackdrop" aria-hidden="true"
-         style="--arch-image: url('<?= e($archImageUrl) ?>');"></div>
+    <div class="arch-media" id="archMedia" aria-hidden="true">
+        <?php if ($archImageOk): ?>
+            <img class="arch-backdrop-img" id="archBackdrop"
+                 src="<?= e($archImageUrl) ?>"
+                 alt=""
+                 decoding="async"
+                 fetchpriority="high">
+        <?php else: ?>
+            <div class="arch-backdrop-img arch-backdrop-fallback" id="archBackdrop"></div>
+        <?php endif; ?>
+        <?php if ($archVideoUrl !== ''): ?>
+            <video class="arch-backdrop-video" id="archVideo"
+                   muted loop playsinline preload="metadata"
+                   poster="<?= e($archImageUrl) ?>">
+                <source src="<?= e($archVideoUrl) ?>" type="video/mp4">
+            </video>
+        <?php endif; ?>
+        <!-- Future GLB mount: place model at public/assets/media/arch-portal.glb — JS enables when data-arch-glb is set. -->
+        <div class="arch-model-slot" id="archModelSlot" hidden></div>
+        <div class="arch-warm-glow" id="archWarmGlow"></div>
+    </div>
+
     <canvas class="arch-canvas" id="archCanvas" aria-hidden="true"></canvas>
     <div class="arch-vignette" aria-hidden="true"></div>
 
@@ -92,24 +122,28 @@ $archImageUrl = APP_URL . '/public/assets/images/arch-portal.jpg';
     </header>
 
     <main class="arch-main">
-        <section class="arch-copy" data-parallax="0.04">
-            <p class="arch-kicker"><?= e($shopName) ?></p>
-            <h1 class="arch-headline"><?= e(t('Step into wonder')) ?></h1>
-            <p class="arch-lead">
-                <?= e(t('Walk through the arch into our garden shop — fresh stems, curated bouquets, and blooms chosen with care.')) ?>
-            </p>
-            <div class="arch-cta-row">
-                <button type="button" class="arch-cta" id="archEnterBtn">
-                    <span><?= e(t('Walk through the arch')) ?></span>
-                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                </button>
+        <section class="arch-copy" data-parallax="0.035">
+            <div class="arch-copy-panel">
+                <p class="arch-kicker"><?= e($shopName) ?></p>
+                <h1 class="arch-headline">
+                    <span class="arch-headline-line"><?= e(t('Step into wonder')) ?></span>
+                </h1>
+                <p class="arch-lead">
+                    <?= e(t('Walk through the arch into our garden shop — fresh stems, curated bouquets, and blooms chosen with care.')) ?>
+                </p>
+                <div class="arch-cta-row">
+                    <button type="button" class="arch-cta" id="archEnterBtn">
+                        <span><?= e(t('Walk through the arch')) ?></span>
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </div>
             </div>
         </section>
 
-        <aside class="arch-featured" aria-label="<?= e(t('Featured blooms')) ?>" data-parallax="0.07">
+        <aside class="arch-featured" aria-label="<?= e(t('Featured blooms')) ?>" data-parallax="0.06">
             <?php if (empty($featured)): ?>
                 <article class="arch-glass-card arch-glass-empty">
-                    <p class="mb-2"><?= e(t('Featured blooms')) ?></p>
+                    <p class="arch-glass-title mb-1"><?= e(t('Featured blooms')) ?></p>
                     <p class="arch-glass-meta mb-0"><?= e(t('Order fresh flowers online.')) ?></p>
                 </article>
             <?php else: ?>
@@ -125,10 +159,12 @@ $archImageUrl = APP_URL . '/public/assets/images/arch-portal.jpg';
                         <?php elseif ($freshQty > 0): ?>
                             <span class="arch-ribbon arch-ribbon-fresh"><?= e(t('Fresh')) ?></span>
                         <?php endif; ?>
-                        <img src="<?= e(flowerImageUrl($flower['image'])) ?>"
-                             alt=""
-                             class="arch-glass-img"
-                             loading="lazy">
+                        <div class="arch-glass-media">
+                            <img src="<?= e(flowerImageUrl($flower['image'])) ?>"
+                                 alt=""
+                                 class="arch-glass-img"
+                                 loading="lazy">
+                        </div>
                         <div class="arch-glass-body">
                             <h2 class="arch-glass-title"><?= e(localizedRowValue($flower, 'flower_name')) ?></h2>
                             <p class="arch-glass-meta"><?= e(localizedRowValue($flower, 'category_name')) ?></p>

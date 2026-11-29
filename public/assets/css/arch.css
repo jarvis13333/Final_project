@@ -6,10 +6,10 @@
     --arch-gold: #c9a227;
     --arch-cream: #f7f1e6;
     --arch-ink: #142010;
-    --arch-glass: rgba(247, 241, 230, 0.22);
-    --arch-glass-border: rgba(255, 255, 255, 0.38);
-    --arch-cx: 52%;
-    --arch-cy: 48%;
+    --arch-glass: rgba(18, 28, 16, 0.55);
+    --arch-glass-border: rgba(255, 255, 255, 0.34);
+    --arch-cx: 50%;
+    --arch-cy: 46%;
 }
 
 *,
@@ -28,7 +28,7 @@ body.arch-page {
 body.arch-page {
     font-family: 'Outfit', system-ui, sans-serif;
     color: var(--arch-cream);
-    background: #0c160c;
+    background: #0a120a;
     overflow: hidden;
 }
 
@@ -41,15 +41,70 @@ body.arch-page {
     isolation: isolate;
 }
 
-.arch-backdrop {
+/* Single media plane — avoid CSS background + overscan ghosting */
+.arch-media {
     position: absolute;
-    inset: -4%;
-    background-image: var(--arch-image);
-    background-size: cover;
-    background-position: center 42%;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
     transform-origin: var(--arch-cx) var(--arch-cy);
     will-change: transform, filter;
-    z-index: 0;
+}
+
+.arch-backdrop-img,
+.arch-backdrop-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    display: block;
+    border: 0;
+    /* Kill any browser image duplication / drag ghost */
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.arch-backdrop-fallback {
+    background:
+        radial-gradient(ellipse 50% 55% at 50% 45%, #6b3a28 0%, transparent 55%),
+        radial-gradient(ellipse 80% 70% at 50% 40%, #2a4a1c 0%, #0a120a 70%);
+}
+
+.arch-backdrop-video {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    z-index: 1;
+}
+
+.arch-media.has-video .arch-backdrop-video {
+    opacity: 1;
+}
+
+.arch-media.has-video .arch-backdrop-img {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.arch-model-slot {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.arch-warm-glow {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 42% 48% at var(--arch-cx) var(--arch-cy), rgba(255, 196, 120, 0.28) 0%, rgba(255, 160, 90, 0.10) 35%, transparent 68%),
+        radial-gradient(ellipse 70% 50% at 50% 100%, rgba(255, 170, 80, 0.08), transparent 55%);
+    mix-blend-mode: screen;
+    animation: arch-glow-breathe 6.5s ease-in-out infinite;
 }
 
 .arch-canvas {
@@ -67,9 +122,9 @@ body.arch-page {
     z-index: 1;
     pointer-events: none;
     background:
-        radial-gradient(ellipse 55% 60% at var(--arch-cx) var(--arch-cy), transparent 18%, rgba(8, 16, 8, 0.28) 55%, rgba(6, 12, 6, 0.72) 100%),
-        linear-gradient(90deg, rgba(10, 18, 10, 0.55) 0%, transparent 34%, transparent 66%, rgba(10, 18, 10, 0.35) 100%),
-        linear-gradient(180deg, rgba(8, 14, 8, 0.45) 0%, transparent 28%, transparent 72%, rgba(8, 14, 8, 0.55) 100%);
+        radial-gradient(ellipse 52% 58% at var(--arch-cx) var(--arch-cy), transparent 14%, rgba(6, 12, 6, 0.22) 48%, rgba(5, 10, 5, 0.78) 100%),
+        linear-gradient(90deg, rgba(6, 12, 6, 0.72) 0%, rgba(6, 12, 6, 0.35) 22%, transparent 38%, transparent 62%, rgba(6, 12, 6, 0.40) 78%, rgba(6, 12, 6, 0.7) 100%),
+        linear-gradient(180deg, rgba(6, 12, 6, 0.55) 0%, transparent 22%, transparent 70%, rgba(6, 12, 6, 0.65) 100%);
 }
 
 .arch-topbar {
@@ -107,7 +162,7 @@ body.arch-page {
     padding: 0.45rem 0.85rem;
     border-radius: 999px;
     border: 1px solid rgba(255, 255, 255, 0.28);
-    background: rgba(20, 32, 16, 0.35);
+    background: rgba(20, 32, 16, 0.45);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     color: #fff;
@@ -127,7 +182,7 @@ body.arch-page {
 }
 
 .arch-chip-strong {
-    background: rgba(201, 162, 39, 0.28);
+    background: rgba(201, 162, 39, 0.32);
     border-color: rgba(201, 162, 39, 0.55);
 }
 
@@ -135,45 +190,60 @@ body.arch-page {
     position: relative;
     z-index: 4;
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(260px, 0.85fr);
-    gap: clamp(1.25rem, 4vw, 3rem);
+    grid-template-columns: minmax(280px, 1fr) minmax(280px, 340px);
+    gap: clamp(1.5rem, 5vw, 3.5rem);
     align-items: center;
-    padding: clamp(0.5rem, 2vh, 1.5rem) clamp(1rem, 4vw, 3.5rem) 7rem;
+    justify-content: space-between;
+    padding: clamp(0.75rem, 3vh, 2rem) clamp(1.25rem, 4.5vw, 3.75rem) 7.5rem;
     min-height: calc(100vh - 5.5rem);
     min-height: calc(100dvh - 5.5rem);
 }
 
 .arch-copy {
-    max-width: 34rem;
-    padding: 0.5rem 0;
+    max-width: 36rem;
+    justify-self: start;
+}
+
+.arch-copy-panel {
+    padding: 1.35rem 1.45rem 1.45rem;
+    border-radius: 1.35rem;
+    background: linear-gradient(145deg, rgba(10, 18, 10, 0.62) 0%, rgba(14, 24, 14, 0.38) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(14px) saturate(1.15);
+    -webkit-backdrop-filter: blur(14px) saturate(1.15);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
 }
 
 .arch-kicker {
-    margin: 0 0 0.65rem;
-    font-size: 0.78rem;
-    letter-spacing: 0.22em;
+    margin: 0 0 0.7rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: rgba(255, 244, 220, 0.78);
+    color: rgba(255, 244, 220, 0.8);
 }
 
 .arch-headline {
     margin: 0 0 1rem;
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-weight: 700;
-    font-size: clamp(2.8rem, 7vw, 5.2rem);
-    line-height: 0.95;
+    font-size: clamp(2.6rem, 6.2vw, 4.6rem);
+    line-height: 1.02;
     letter-spacing: -0.02em;
     color: #fff;
-    text-shadow: 0 4px 28px rgba(0, 0, 0, 0.4);
+    text-shadow: 0 4px 28px rgba(0, 0, 0, 0.45);
+    max-width: 11ch;
+}
+
+.arch-headline-line {
+    display: block;
 }
 
 .arch-lead {
-    margin: 0 0 1.6rem;
-    max-width: 28rem;
-    font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+    margin: 0 0 1.45rem;
+    max-width: 32ch;
+    font-size: clamp(0.95rem, 1.4vw, 1.06rem);
     line-height: 1.55;
-    color: rgba(255, 248, 236, 0.88);
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    color: rgba(255, 248, 236, 0.9);
 }
 
 .arch-cta-row {
@@ -212,43 +282,51 @@ body.arch-page {
 .arch-featured {
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
+    gap: 0.75rem;
     justify-self: end;
-    width: min(100%, 320px);
+    width: 100%;
+    max-width: 320px;
 }
 
 .arch-glass-card {
     position: relative;
     display: grid;
-    grid-template-columns: 84px 1fr;
-    gap: 0.75rem;
-    align-items: stretch;
-    padding: 0.7rem;
-    border-radius: 1.15rem;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 0.8rem;
+    align-items: center;
+    padding: 0.75rem;
+    border-radius: 1.2rem;
     border: 1px solid var(--arch-glass-border);
     background: var(--arch-glass);
-    backdrop-filter: blur(16px) saturate(1.2);
-    -webkit-backdrop-filter: blur(16px) saturate(1.2);
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(18px) saturate(1.25);
+    -webkit-backdrop-filter: blur(18px) saturate(1.25);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.3);
     overflow: hidden;
 }
 
 .arch-glass-card.is-expiring {
-    border-color: rgba(201, 162, 39, 0.7);
+    border-color: rgba(201, 162, 39, 0.75);
 }
 
 .arch-glass-empty {
     grid-template-columns: 1fr;
-    padding: 1.1rem 1.15rem;
+    padding: 1.15rem 1.2rem;
+}
+
+.arch-glass-media {
+    width: 88px;
+    height: 88px;
+    border-radius: 0.9rem;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: rgba(0, 0, 0, 0.25);
 }
 
 .arch-glass-img {
-    width: 84px;
-    height: 84px;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    border-radius: 0.85rem;
     display: block;
-    background: rgba(0, 0, 0, 0.2);
 }
 
 .arch-glass-body {
@@ -256,14 +334,16 @@ body.arch-page {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-right: 0.2rem;
+    gap: 0.1rem;
+    padding-right: 0.15rem;
 }
 
 .arch-glass-title {
-    margin: 0 0 0.15rem;
+    margin: 0;
     font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 1.15rem;
+    font-size: 1.18rem;
     font-weight: 600;
+    line-height: 1.15;
     color: #fff;
     white-space: nowrap;
     overflow: hidden;
@@ -272,13 +352,13 @@ body.arch-page {
 
 .arch-glass-meta {
     margin: 0;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     color: rgba(255, 248, 236, 0.72);
 }
 
 .arch-glass-price {
-    margin: 0.35rem 0 0.2rem;
-    font-size: 0.95rem;
+    margin: 0.28rem 0 0.12rem;
+    font-size: 0.98rem;
     font-weight: 600;
     color: #f0d888;
 }
@@ -286,9 +366,9 @@ body.arch-page {
 .arch-glass-stock {
     margin: 0;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 0.65rem;
-    font-size: 0.7rem;
+    flex-direction: column;
+    gap: 0.12rem;
+    font-size: 0.68rem;
     color: rgba(255, 248, 236, 0.78);
 }
 
@@ -317,6 +397,7 @@ body.arch-page {
     z-index: 6;
     width: 92px;
     height: 92px;
+    margin: 0;
     transform: translateX(-50%);
     border: 0;
     padding: 0;
@@ -347,7 +428,7 @@ body.arch-page {
     place-items: center;
     border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.35);
-    background: rgba(20, 32, 16, 0.4);
+    background: rgba(20, 32, 16, 0.45);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     transition: background 0.2s ease, transform 0.2s ease;
@@ -364,7 +445,8 @@ body.arch-page {
     inset: 0;
     z-index: 20;
     pointer-events: none;
-    background: #0c160c;
+    background:
+        radial-gradient(circle at var(--arch-cx) var(--arch-cy), rgba(255, 210, 150, 0.35) 0%, #0c160c 42%);
     opacity: 0;
     clip-path: circle(0% at var(--arch-cx) var(--arch-cy));
     will-change: clip-path, opacity;
@@ -377,8 +459,16 @@ body.arch-page.is-entering {
 body.arch-page.is-entering .arch-topbar,
 body.arch-page.is-entering .arch-main,
 body.arch-page.is-entering .arch-orbit {
-    transition: opacity 0.45s ease;
+    transition: opacity 0.4s ease, transform 0.55s ease;
     opacity: 0;
+}
+
+body.arch-page.is-entering .arch-copy {
+    transform: translate3d(-12px, 8px, 0) scale(0.98);
+}
+
+body.arch-page.is-entering .arch-featured {
+    transform: translate3d(12px, 8px, 0) scale(0.98);
 }
 
 @keyframes arch-orbit-spin {
@@ -386,7 +476,12 @@ body.arch-page.is-entering .arch-orbit {
     to { transform: rotate(360deg); }
 }
 
-@media (max-width: 900px) {
+@keyframes arch-glow-breathe {
+    0%, 100% { opacity: 0.75; }
+    50% { opacity: 1; }
+}
+
+@media (max-width: 960px) {
     body.arch-page {
         overflow: auto;
     }
@@ -394,26 +489,35 @@ body.arch-page.is-entering .arch-orbit {
     .arch-main {
         grid-template-columns: 1fr;
         align-content: start;
+        gap: 1.25rem;
         padding-bottom: 8.5rem;
         min-height: auto;
     }
 
+    .arch-copy,
     .arch-featured {
         justify-self: stretch;
+        max-width: none;
         width: 100%;
-        flex-direction: row;
-        overflow-x: auto;
-        padding-bottom: 0.25rem;
-        scroll-snap-type: x mandatory;
-    }
-
-    .arch-glass-card {
-        min-width: min(78vw, 280px);
-        scroll-snap-align: start;
     }
 
     .arch-headline {
-        font-size: clamp(2.4rem, 12vw, 3.4rem);
+        max-width: none;
+        font-size: clamp(2.35rem, 11vw, 3.3rem);
+    }
+
+    .arch-featured {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 0.35rem;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .arch-glass-card {
+        min-width: min(78vw, 290px);
+        scroll-snap-align: start;
+        flex: 0 0 auto;
     }
 }
 
@@ -426,6 +530,10 @@ body.arch-page.is-entering .arch-orbit {
         align-items: flex-start;
     }
 
+    .arch-copy-panel {
+        padding: 1.1rem 1.05rem 1.15rem;
+    }
+
     .arch-orbit {
         width: 84px;
         height: 84px;
@@ -434,7 +542,8 @@ body.arch-page.is-entering .arch-orbit {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .arch-orbit-ring {
+    .arch-orbit-ring,
+    .arch-warm-glow {
         animation: none;
     }
 
