@@ -1,0 +1,446 @@
+/* Fantasy flower-arch portal — XAMPP-friendly, no build step */
+
+:root {
+    --arch-forest: #1a330e;
+    --arch-moss: #2d5016;
+    --arch-gold: #c9a227;
+    --arch-cream: #f7f1e6;
+    --arch-ink: #142010;
+    --arch-glass: rgba(247, 241, 230, 0.22);
+    --arch-glass-border: rgba(255, 255, 255, 0.38);
+    --arch-cx: 52%;
+    --arch-cy: 48%;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body.arch-page {
+    margin: 0;
+    min-height: 100%;
+    height: 100%;
+}
+
+body.arch-page {
+    font-family: 'Outfit', system-ui, sans-serif;
+    color: var(--arch-cream);
+    background: #0c160c;
+    overflow: hidden;
+}
+
+.arch-stage {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.arch-backdrop {
+    position: absolute;
+    inset: -4%;
+    background-image: var(--arch-image);
+    background-size: cover;
+    background-position: center 42%;
+    transform-origin: var(--arch-cx) var(--arch-cy);
+    will-change: transform, filter;
+    z-index: 0;
+}
+
+.arch-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.arch-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 55% 60% at var(--arch-cx) var(--arch-cy), transparent 18%, rgba(8, 16, 8, 0.28) 55%, rgba(6, 12, 6, 0.72) 100%),
+        linear-gradient(90deg, rgba(10, 18, 10, 0.55) 0%, transparent 34%, transparent 66%, rgba(10, 18, 10, 0.35) 100%),
+        linear-gradient(180deg, rgba(8, 14, 8, 0.45) 0%, transparent 28%, transparent 72%, rgba(8, 14, 8, 0.55) 100%);
+}
+
+.arch-topbar {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem clamp(1rem, 3vw, 2rem);
+}
+
+.arch-brand {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #fff;
+    text-decoration: none;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+
+.arch-topbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.45rem;
+}
+
+.arch-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(20, 32, 16, 0.35);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.arch-chip:hover,
+.arch-chip:focus-visible {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #fff;
+}
+
+.arch-chip-strong {
+    background: rgba(201, 162, 39, 0.28);
+    border-color: rgba(201, 162, 39, 0.55);
+}
+
+.arch-main {
+    position: relative;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(260px, 0.85fr);
+    gap: clamp(1.25rem, 4vw, 3rem);
+    align-items: center;
+    padding: clamp(0.5rem, 2vh, 1.5rem) clamp(1rem, 4vw, 3.5rem) 7rem;
+    min-height: calc(100vh - 5.5rem);
+    min-height: calc(100dvh - 5.5rem);
+}
+
+.arch-copy {
+    max-width: 34rem;
+    padding: 0.5rem 0;
+}
+
+.arch-kicker {
+    margin: 0 0 0.65rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255, 244, 220, 0.78);
+}
+
+.arch-headline {
+    margin: 0 0 1rem;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(2.8rem, 7vw, 5.2rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-shadow: 0 4px 28px rgba(0, 0, 0, 0.4);
+}
+
+.arch-lead {
+    margin: 0 0 1.6rem;
+    max-width: 28rem;
+    font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+    line-height: 1.55;
+    color: rgba(255, 248, 236, 0.88);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.arch-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.arch-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.95rem 1.35rem;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f3e6c2 0%, #c9a227 55%, #a8841a 100%);
+    color: var(--arch-ink);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.arch-cta:hover,
+.arch-cta:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+}
+
+.arch-cta:active {
+    transform: translateY(0);
+}
+
+.arch-featured {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    justify-self: end;
+    width: min(100%, 320px);
+}
+
+.arch-glass-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    gap: 0.75rem;
+    align-items: stretch;
+    padding: 0.7rem;
+    border-radius: 1.15rem;
+    border: 1px solid var(--arch-glass-border);
+    background: var(--arch-glass);
+    backdrop-filter: blur(16px) saturate(1.2);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+    overflow: hidden;
+}
+
+.arch-glass-card.is-expiring {
+    border-color: rgba(201, 162, 39, 0.7);
+}
+
+.arch-glass-empty {
+    grid-template-columns: 1fr;
+    padding: 1.1rem 1.15rem;
+}
+
+.arch-glass-img {
+    width: 84px;
+    height: 84px;
+    object-fit: cover;
+    border-radius: 0.85rem;
+    display: block;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.arch-glass-body {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-right: 0.2rem;
+}
+
+.arch-glass-title {
+    margin: 0 0 0.15rem;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.arch-glass-meta {
+    margin: 0;
+    font-size: 0.75rem;
+    color: rgba(255, 248, 236, 0.72);
+}
+
+.arch-glass-price {
+    margin: 0.35rem 0 0.2rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #f0d888;
+}
+
+.arch-glass-stock {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.65rem;
+    font-size: 0.7rem;
+    color: rgba(255, 248, 236, 0.78);
+}
+
+.arch-ribbon {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    z-index: 2;
+    background: #b38e2a;
+    color: #f9f6ee;
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 0 999px 999px 0;
+    letter-spacing: 0.02em;
+}
+
+.arch-ribbon-fresh {
+    background: #2d5016;
+}
+
+.arch-orbit {
+    position: absolute;
+    left: 50%;
+    bottom: 1.35rem;
+    z-index: 6;
+    width: 92px;
+    height: 92px;
+    transform: translateX(-50%);
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    color: #fff;
+}
+
+.arch-orbit-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    animation: arch-orbit-spin 14s linear infinite;
+}
+
+.arch-orbit-text {
+    fill: rgba(255, 248, 236, 0.82);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.arch-orbit-core {
+    position: absolute;
+    inset: 22px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(20, 32, 16, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.arch-orbit:hover .arch-orbit-core,
+.arch-orbit:focus-visible .arch-orbit-core {
+    background: rgba(201, 162, 39, 0.35);
+    transform: scale(1.05);
+}
+
+.arch-portal-mask {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    background: #0c160c;
+    opacity: 0;
+    clip-path: circle(0% at var(--arch-cx) var(--arch-cy));
+    will-change: clip-path, opacity;
+}
+
+body.arch-page.is-entering {
+    pointer-events: none;
+}
+
+body.arch-page.is-entering .arch-topbar,
+body.arch-page.is-entering .arch-main,
+body.arch-page.is-entering .arch-orbit {
+    transition: opacity 0.45s ease;
+    opacity: 0;
+}
+
+@keyframes arch-orbit-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@media (max-width: 900px) {
+    body.arch-page {
+        overflow: auto;
+    }
+
+    .arch-main {
+        grid-template-columns: 1fr;
+        align-content: start;
+        padding-bottom: 8.5rem;
+        min-height: auto;
+    }
+
+    .arch-featured {
+        justify-self: stretch;
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 0.25rem;
+        scroll-snap-type: x mandatory;
+    }
+
+    .arch-glass-card {
+        min-width: min(78vw, 280px);
+        scroll-snap-align: start;
+    }
+
+    .arch-headline {
+        font-size: clamp(2.4rem, 12vw, 3.4rem);
+    }
+}
+
+@media (max-width: 560px) {
+    .arch-skip {
+        display: none;
+    }
+
+    .arch-topbar {
+        align-items: flex-start;
+    }
+
+    .arch-orbit {
+        width: 84px;
+        height: 84px;
+        bottom: 0.85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .arch-orbit-ring {
+        animation: none;
+    }
+
+    .arch-cta,
+    .arch-orbit-core,
+    .arch-chip {
+        transition: none;
+    }
+}

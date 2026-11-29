@@ -1,10 +1,11 @@
 <?php
 /**
- * Sidebar navigation — Art Nouveau botanical visual, same links
+ * Sidebar navigation — consolidated workflow groups
  */
 $currentPath = $_SERVER['PHP_SELF'] ?? '';
 $base = roleBase();
 $admin = isAdmin();
+$queryTab = $_GET['tab'] ?? '';
 
 if (!function_exists('navActive')) {
     function navActive(string $needle): string
@@ -13,8 +14,28 @@ if (!function_exists('navActive')) {
         return str_contains($currentPath, $needle) ? ' active' : '';
     }
 }
+
+if (!function_exists('navActiveAny')) {
+    function navActiveAny(array $needles): string
+    {
+        global $currentPath;
+        foreach ($needles as $needle) {
+            if (str_contains($currentPath, $needle)) {
+                return ' active';
+            }
+        }
+        return '';
+    }
+}
+
+$stockActive = navActiveAny(['/stock/', '/inventory/', '/batches/']);
+$procurementActive = navActiveAny(['/procurement/', '/reorder/', '/purchase_orders/', '/suppliers/']);
+$insightsActive = navActiveAny(['/insights/', '/analytics/', '/reports/']);
+$catalogActive = navActiveAny(['/flowers/', '/categories/']);
+$ordersActive = navActiveAny(['/orders/']);
+$settingsActive = navActiveAny(['/settings/', '/users/']);
 ?>
-<aside class="sidebar" id="sidebar" aria-label="Main navigation">
+<aside class="sidebar" id="sidebar" aria-label="<?= e(t('Main navigation', 'Main navigation')) ?>">
     <div class="sidebar-brand">
         <div class="brand-icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -31,108 +52,82 @@ if (!function_exists('navActive')) {
         </div>
         <div class="brand-text">
             <span class="brand-name">Flower Stock</span>
-            <span class="brand-tag">Freshness Tracking</span>
+            <span class="brand-tag"><?= e(t('Freshness Tracking')) ?></span>
         </div>
     </div>
 
     <nav class="sidebar-nav">
         <div class="nav-section">
-            <span class="nav-section-label">Main</span>
+            <span class="nav-section-label"><?= e(t('Main')) ?></span>
             <a href="<?= e($base) ?>/dashboard.php" class="nav-link<?= navActive('/dashboard.php') ?>">
-                <i class="fas fa-th-large" aria-hidden="true"></i><span>Dashboard</span>
+                <i class="fas fa-th-large" aria-hidden="true"></i><span><?= e(t('Dashboard')) ?></span>
             </a>
         </div>
 
         <div class="nav-section">
-            <span class="nav-section-label">Inventory</span>
+            <span class="nav-section-label"><?= e(t('Catalog & Inventory')) ?></span>
             <?php if ($admin): ?>
-            <a href="<?= e(APP_URL) ?>/admin/flowers/index.php" class="nav-link<?= navActive('/flowers/') ?>">
-                <i class="fas fa-spa" aria-hidden="true"></i><span>Flowers</span>
-            </a>
-            <?php else: ?>
-            <a href="<?= e(APP_URL) ?>/staff/inventory/index.php" class="nav-link<?= navActive('/inventory/') ?>">
-                <i class="fas fa-spa" aria-hidden="true"></i><span>Flowers</span>
+            <a href="<?= e(APP_URL) ?>/admin/flowers/index.php" class="nav-link<?= $catalogActive ?>">
+                <i class="fas fa-spa" aria-hidden="true"></i><span><?= e(t('Flowers & Categories')) ?></span>
             </a>
             <?php endif; ?>
-            <a href="<?= e($base) ?>/inventory/index.php" class="nav-link<?= navActive('/inventory/') ?>">
-                <i class="fas fa-boxes-stacked" aria-hidden="true"></i><span>Inventory</span>
-            </a>
-            <a href="<?= e($base) ?>/batches/index.php" class="nav-link<?= navActive('/batches/') ?>">
-                <i class="fas fa-layer-group" aria-hidden="true"></i><span>Batches</span>
-            </a>
-            <a href="<?= e($base) ?>/freshness/index.php" class="nav-link<?= navActive('/freshness/') ?>">
-                <i class="fas fa-leaf" aria-hidden="true"></i><span>Freshness</span>
+            <a href="<?= e($base) ?>/stock/index.php" class="nav-link<?= $stockActive ?>">
+                <i class="fas fa-boxes-stacked" aria-hidden="true"></i><span><?= e(t('Stock & Batches')) ?></span>
             </a>
             <a href="<?= e($base) ?>/wastage/index.php" class="nav-link<?= navActive('/wastage/') ?>">
-                <i class="fas fa-trash-alt" aria-hidden="true"></i><span>Wastage</span>
+                <i class="fas fa-trash-alt" aria-hidden="true"></i><span><?= e(t('Wastage')) ?></span>
             </a>
         </div>
 
         <div class="nav-section">
-            <span class="nav-section-label">Management</span>
-            <?php if ($admin): ?>
-            <a href="<?= e(APP_URL) ?>/admin/suppliers/index.php" class="nav-link<?= navActive('/suppliers/') ?>">
-                <i class="fas fa-truck" aria-hidden="true"></i><span>Suppliers</span>
+            <span class="nav-section-label"><?= e(t('Orders & Delivery')) ?></span>
+            <a href="<?= e($base) ?>/orders/index.php" class="nav-link<?= $ordersActive ?>">
+                <i class="fas fa-truck" aria-hidden="true"></i><span><?= e(t('Orders & Delivery')) ?></span>
             </a>
-            <a href="<?= e(APP_URL) ?>/admin/reorder/index.php" class="nav-link<?= navActive('/reorder/') ?>">
-                <i class="fas fa-lightbulb" aria-hidden="true"></i><span>Smart Reorder</span>
-            </a>
-            <a href="<?= e(APP_URL) ?>/admin/purchase_orders/index.php" class="nav-link<?= navActive('/purchase_orders/') ?>">
-                <i class="fas fa-file-invoice" aria-hidden="true"></i><span>Purchase Orders</span>
-            </a>
-            <?php else: ?>
-            <a href="<?= e(APP_URL) ?>/staff/suppliers/index.php" class="nav-link<?= navActive('/suppliers/') ?>">
-                <i class="fas fa-truck" aria-hidden="true"></i><span>Suppliers</span>
-            </a>
-            <?php endif; ?>
         </div>
 
         <?php if ($admin): ?>
         <div class="nav-section">
-            <span class="nav-section-label">Analytics</span>
-            <a href="<?= e(APP_URL) ?>/admin/analytics/index.php" class="nav-link<?= navActive('/analytics/') ?>">
-                <i class="fas fa-chart-line" aria-hidden="true"></i><span>Analytics</span>
+            <span class="nav-section-label"><?= e(t('Procurement & Insights')) ?></span>
+            <a href="<?= e(APP_URL) ?>/admin/procurement/index.php" class="nav-link<?= $procurementActive ?>">
+                <i class="fas fa-file-invoice" aria-hidden="true"></i><span><?= e(t('Procurement')) ?></span>
             </a>
-            <a href="<?= e(APP_URL) ?>/admin/reports/index.php" class="nav-link<?= navActive('/reports/') ?>">
-                <i class="fas fa-file-alt" aria-hidden="true"></i><span>Reports</span>
+            <a href="<?= e(APP_URL) ?>/admin/insights/index.php" class="nav-link<?= $insightsActive ?>">
+                <i class="fas fa-chart-line" aria-hidden="true"></i><span><?= e(t('Analytics & Reports')) ?></span>
             </a>
-        </div>
-
-        <div class="nav-section">
-            <span class="nav-section-label">System</span>
-            <a href="<?= e(APP_URL) ?>/admin/settings/index.php" class="nav-link<?= navActive('/settings/') ?>">
-                <i class="fas fa-cog" aria-hidden="true"></i><span>Settings</span>
-            </a>
-            <a href="<?= e(APP_URL) ?>/admin/users/index.php" class="nav-link<?= navActive('/users/') ?>">
-                <i class="fas fa-users" aria-hidden="true"></i><span>Users</span>
-            </a>
-            <a href="<?= e(APP_URL) ?>/public/logout.php" class="nav-link nav-logout">
-                <i class="fas fa-sign-out-alt" aria-hidden="true"></i><span>Logout</span>
+            <a href="<?= e(APP_URL) ?>/admin/settings/index.php" class="nav-link<?= $settingsActive ?>">
+                <i class="fas fa-cog" aria-hidden="true"></i><span><?= e(t('Settings & Users')) ?></span>
             </a>
         </div>
         <?php else: ?>
         <div class="nav-section">
-            <span class="nav-section-label">System</span>
-            <a href="<?= e(APP_URL) ?>/public/logout.php" class="nav-link nav-logout">
-                <i class="fas fa-sign-out-alt" aria-hidden="true"></i><span>Logout</span>
+            <span class="nav-section-label"><?= e(t('Procurement & Insights')) ?></span>
+            <a href="<?= e(APP_URL) ?>/staff/suppliers/index.php" class="nav-link<?= navActive('/suppliers/') ?>">
+                <i class="fas fa-truck" aria-hidden="true"></i><span><?= e(t('Suppliers')) ?></span>
             </a>
         </div>
         <?php endif; ?>
     </nav>
+
+    <div class="sidebar-footer">
+        <a href="<?= e(APP_URL) ?>/public/arch.php" class="btn btn-ghost sidebar-storefront-btn" target="_blank" rel="noopener">
+            <i class="fas fa-store me-1" aria-hidden="true"></i><?= e(t('View Storefront')) ?>
+        </a>
+    </div>
 </aside>
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
 <nav class="mobile-bottom-nav d-md-none" aria-label="Mobile navigation">
     <a href="<?= e($base) ?>/dashboard.php" class="mob-nav-item<?= navActive('/dashboard.php') ?>">
-        <i class="fas fa-home" aria-hidden="true"></i><span>Home</span>
+        <i class="fas fa-home" aria-hidden="true"></i><span><?= e(t('Home')) ?></span>
     </a>
-    <a href="<?= e($base) ?>/inventory/index.php" class="mob-nav-item<?= navActive('/inventory/') ?>">
-        <i class="fas fa-boxes-stacked" aria-hidden="true"></i><span>Stock</span>
+    <a href="<?= e($base) ?>/stock/index.php" class="mob-nav-item<?= $stockActive ?>">
+        <i class="fas fa-boxes-stacked" aria-hidden="true"></i><span><?= e(t('Stock')) ?></span>
     </a>
-    <a href="<?= e($base) ?>/freshness/index.php" class="mob-nav-item<?= navActive('/freshness/') ?>">
-        <i class="fas fa-leaf" aria-hidden="true"></i><span>Freshness</span>
+    <a href="<?= e($base) ?>/orders/index.php" class="mob-nav-item<?= $ordersActive ?>">
+        <i class="fas fa-truck" aria-hidden="true"></i><span><?= e(t('Orders')) ?></span>
     </a>
     <a href="#" class="mob-nav-item" id="mobileMoreBtn">
-        <i class="fas fa-ellipsis-h" aria-hidden="true"></i><span>More</span>
+        <i class="fas fa-ellipsis-h" aria-hidden="true"></i><span><?= e(t('More')) ?></span>
     </a>
 </nav>
